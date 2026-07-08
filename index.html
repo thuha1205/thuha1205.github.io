@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thu Ha ✦ Wireless Research &amp; Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --sky-deep:      #2F86C9;   /* primary blue        */
+    --sky-mid:       #6FC3E8;   /* secondary blue       */
+    --sky-pale:      #EAF6FD;   /* page background      */
+    --sky-card:      #FFFFFF;   /* card surfaces        */
+    --cloud-line:    #D6ECF8;   /* soft borders         */
+    --ink:           #1B3A4B;   /* main text            */
+    --ink-soft:      #52788C;   /* secondary text       */
+    --sun:           #FFC857;   /* warm accent (badges) */
+    --peach:         #FF9F80;   /* warm accent 2        */
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --shadow-soft: 0 12px 30px rgba(47,134,201,0.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sky-pale);
+    color:var(--ink);
+    font-family:'Nunito Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand,.nav-links a{font-family:'Baloo 2', sans-serif;}
+
+  a{color:inherit;}
+
+  /* ============ FLOATING BACKGROUND BUBBLES (signature) ============ */
+  .bg-bubbles{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  .bg-bubbles span{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(111,195,232,0.35), rgba(111,195,232,0));
+    animation: float 18s ease-in-out infinite;
+  }
+  .bg-bubbles span:nth-child(1){width:180px;height:180px; left:5%; top:10%; animation-duration:20s;}
+  .bg-bubbles span:nth-child(2){width:120px;height:120px; left:80%; top:20%; animation-duration:16s; animation-delay:2s;}
+  .bg-bubbles span:nth-child(3){width:90px;height:90px; left:15%; top:70%; animation-duration:22s; animation-delay:1s;}
+  .bg-bubbles span:nth-child(4){width:150px;height:150px; left:70%; top:75%; animation-duration:19s; animation-delay:3s;}
+  .bg-bubbles span:nth-child(5){width:60px;height:60px; left:45%; top:40%; animation-duration:14s; animation-delay:4s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) translateX(0);}
+    50%{transform:translateY(-40px) translateX(20px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bg-bubbles span, .wave-ring, .avatar-wrap{animation:none !important;}
+  }
+
+  /* ============ NAV ============ */
+  nav{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 6%;
+    background:rgba(234,246,253,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--cloud-line);
+  }
+  .brand{font-weight:700; font-size:1.3rem; color:var(--sky-deep); display:flex; align-items:center; gap:8px;}
+  .nav-links{display:flex; gap:22px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none; font-weight:600; color:var(--ink-soft);
+    padding:6px 4px; border-bottom:2px solid transparent; transition:.2s;
+  }
+  .nav-links a:hover{color:var(--sky-deep); border-color:var(--sky-mid);}
+  .nav-toggle{display:none; background:none; border:none; font-size:1.6rem; color:var(--sky-deep); cursor:pointer;}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; background:var(--sky-card);
+      padding:16px 6%; gap:14px; border-bottom:1px solid var(--cloud-line);
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  section{
+    position:relative; z-index:1;
+    max-width:980px; margin:0 auto; padding:70px 6%;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    display:flex; align-items:center; gap:48px;
+    padding-top:60px;
+  }
+  .hero-text{flex:1;}
+  .eyebrow{
+    display:inline-block; background:var(--sun); color:#5A4200;
+    font-weight:700; font-size:.8rem; letter-spacing:.03em;
+    padding:5px 14px; border-radius:999px; margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:1.8rem; line-height:1.15; margin:0 0 12px; color:var(--ink); font-weight:600;
+  }
+  .hero h1 .name{
+    display:block; text-align:center; color:var(--sky-deep);
+    font-size:3.4rem; font-weight:800; margin-top:6px; line-height:1.1;
+  }
+  .hero p.role{font-size:1.15rem; color:var(--ink-soft); font-weight:600; margin:0 0 18px;}
+  .hero p.desc{font-size:1.02rem; color:var(--ink-soft); max-width:480px; margin:0 0 26px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-weight:700;
+    text-decoration:none; font-size:.95rem; transition:.2s;
+  }
+  .btn-primary{background:var(--sky-deep); color:#fff; box-shadow:var(--shadow-soft);}
+  .btn-primary:hover{background:#256fa8; transform:translateY(-2px);}
+  .btn-outline{background:#fff; color:var(--sky-deep); border:2px solid var(--sky-mid);}
+  .btn-outline:hover{background:var(--sky-pale); transform:translateY(-2px);}
+
+  /* avatar with radar/wave rings — nod to wireless-signal research */
+  .avatar-col{flex-shrink:0; display:flex; justify-content:center;}
+  .avatar-wrap{
+    position:relative; width:230px; height:230px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wave-ring{
+    position:absolute; border-radius:50%; border:2px solid var(--sky-mid);
+    opacity:.55; animation:ripple 3.6s ease-out infinite;
+  }
+  .wave-ring.r1{width:100%; height:100%; animation-delay:0s;}
+  .wave-ring.r2{width:100%; height:100%; animation-delay:1.2s;}
+  .wave-ring.r3{width:100%; height:100%; animation-delay:2.4s;}
+  @keyframes ripple{
+    0%{transform:scale(.55); opacity:.6;}
+    100%{transform:scale(1.15); opacity:0;}
+  }
+  .avatar-circle{
+    position:relative; z-index:2;
+    width:170px; height:170px; border-radius:50%;
+    background:linear-gradient(160deg, var(--sky-mid), var(--sky-deep));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-soft);
+    overflow:hidden;
+    border:5px solid #fff;
+  }
+  .avatar-circle img{width:100%; height:100%; object-fit:cover;}
+  .avatar-circle .placeholder-emoji{font-size:4.2rem;}
+
+  /* ============ SECTION HEADINGS ============ */
+  .section-head{margin-bottom:34px;}
+  .section-head .tag{
+    color:var(--sky-deep); font-weight:700; font-size:.82rem;
+    text-transform:uppercase; letter-spacing:.08em;
+  }
+  .section-head h2{font-size:1.9rem; margin:6px 0 0; color:var(--ink);}
+
+  /* ============ ABOUT ============ */
+  .about-card{
+    background:var(--sky-card); border-radius:var(--radius-lg);
+    padding:32px; box-shadow:var(--shadow-soft); border:1px solid var(--cloud-line);
+  }
+  .about-card p{font-size:1.02rem; line-height:1.75; color:var(--ink-soft); margin:0 0 14px;}
+  .about-card p:last-child{margin-bottom:0;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .chip{
+    background:var(--sky-pale); color:var(--sky-deep); font-weight:700; font-size:.85rem;
+    padding:7px 14px; border-radius:999px; border:1px solid var(--cloud-line);
+  }
+
+  /* ============ RESEARCH ============ */
+  .research-list{display:flex; flex-direction:column; gap:18px;}
+  .research-item{
+    background:var(--sky-card); border-radius:var(--radius-md);
+    padding:24px 26px; box-shadow:var(--shadow-soft); border:1px solid var(--cloud-line);
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .research-icon{
+    flex-shrink:0; width:44px; height:44px; border-radius:14px;
+    background:var(--sky-pale); display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+  }
+  .research-item h3{margin:0 0 6px; font-size:1.08rem; color:var(--ink);}
+  .research-item p{margin:0; color:var(--ink-soft); font-size:.95rem; line-height:1.6;}
+  .status{
+    display:inline-block; margin-top:8px; font-size:.75rem; font-weight:700;
+    padding:3px 10px; border-radius:999px;
+  }
+  .status.progress{background:#FFF1D6; color:#9A6B00;}
+  .status.done{background:#DFF4E4; color:#1E7A3D;}
+
+  /* ============ PROJECTS ============ */
+  .project-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+  }
+  .project-card{
+    background:var(--sky-card); border-radius:var(--radius-md);
+    padding:22px; border:1px solid var(--cloud-line); box-shadow:var(--shadow-soft);
+    display:flex; flex-direction:column; gap:10px;
+    transition:.2s;
+  }
+  .project-card:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(47,134,201,0.18);}
+  .project-card .emoji{font-size:1.8rem;}
+  .project-card h3{margin:0; font-size:1.05rem;}
+  .project-card p{margin:0; font-size:.92rem; color:var(--ink-soft); line-height:1.6; flex-grow:1;}
+  .project-card .tools{font-size:.78rem; color:var(--sky-deep); font-weight:700;}
+  .project-card a.link{font-size:.85rem; font-weight:700; color:var(--sky-deep); text-decoration:none;}
+  .project-card a.link:hover{text-decoration:underline;}
+
+  /* ============ SKILLS ============ */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+  }
+  .skill-card{
+    background:var(--sky-card); border-radius:var(--radius-md);
+    padding:20px; border:1px solid var(--cloud-line);
+  }
+  .skill-card h3{margin:0 0 10px; font-size:1rem; display:flex; align-items:center; gap:8px;}
+  .skill-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:.9rem; line-height:1.7;}
+
+  /* ============ CONTACT ============ */
+  .contact-card{
+    background:linear-gradient(135deg, var(--sky-deep), var(--sky-mid));
+    border-radius:var(--radius-lg); padding:40px; text-align:center; color:#fff;
+    box-shadow:var(--shadow-soft);
+  }
+  .contact-card h2{margin:0 0 10px; font-size:1.7rem;}
+  .contact-card p{margin:0 0 26px; opacity:.92;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .contact-links a{
+    background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.5);
+    padding:10px 20px; border-radius:999px; text-decoration:none; color:#fff;
+    font-weight:700; font-size:.9rem; transition:.2s;
+  }
+  .contact-links a:hover{background:#fff; color:var(--sky-deep);}
+
+  footer{
+    text-align:center; padding:28px 6% 40px; color:var(--ink-soft); font-size:.85rem; position:relative; z-index:1;
+  }
+
+  @media (max-width:760px){
+    .hero{flex-direction:column-reverse; text-align:center; padding-top:30px;}
+    .hero p.desc{margin-left:auto; margin-right:auto;}
+    .cta-row{justify-content:center;}
+    section{padding:50px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-bubbles">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<nav>
+  <div class="brand">🩵 Thu Ha's Space</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <span class="eyebrow">✦ Research Member · UET, VNU</span>
+    <h1>Hello, I'm<span class="name">Thu Ha</span></h1>
+    <p class="role">Electronics &amp; Telecommunications Student · 5G/6G Wireless Network Research</p>
+    <p class="desc">
+      I'm exploring next-generation wireless network optimization — from SINR
+      analysis and outage probability to the math behind a smooth, reliable
+      call. Outside of research, I enjoy wiring up circuits, writing firmware,
+      and building small side projects with a bit of personality.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">See my projects →</a>
+      <a class="btn btn-outline" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="avatar-col">
+    <div class="avatar-wrap">
+      <div class="wave-ring r1"></div>
+      <div class="wave-ring r2"></div>
+      <div class="wave-ring r3"></div>
+      <div class="avatar-circle">
+        <!--
+          👉 REPLACE AVATAR:
+          1. Put your image file (e.g. avatar.jpg) in the same folder as index.html
+          2. Delete the <span class="placeholder-emoji">...</span> tag below
+          3. Add: <img src="avatar.jpg" alt="Thu Ha's photo">
+        -->
+        <span class="placeholder-emoji">🐧</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="section-head">
+    <span class="tag">About</span>
+    <h2>A little introduction</h2>
+  </div>
+  <div class="about-card">
+    <p>
+      I'm a 3rd/4th-year Electronics &amp; Telecommunications student at the
+      University of Engineering and Technology (VNU), currently working as a
+      Research Member focused on 5G/6G wireless network optimization —
+      particularly SINR analysis and outage probability in ultra-dense networks.
+    </p>
+    <p>
+      Alongside academic research, I also love building IoT and embedded
+      systems projects, from STM32/ESP32 microcontrollers to parallel
+      programming with pthreads. And every once in a while, I take a detour
+      into projects that are just for fun — like a mochi cake sales website
+      or a self-grading HSK 1 practice tool.
+    </p>
+    <div class="chip-row">
+      <span class="chip">📡 Wireless Communications</span>
+      <span class="chip">🌊 Stochastic Geometry</span>
+      <span class="chip">🔧 Embedded Systems</span>
+      <span class="chip">💻 C / C++ / MATLAB</span>
+      <span class="chip">🈶 Learning Chinese</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research">
+  <div class="section-head">
+    <span class="tag">Research</span>
+    <h2>What I'm working on</h2>
+  </div>
+  <div class="research-list">
+    <div class="research-item">
+      <div class="research-icon">📶</div>
+      <div>
+        <h3>RSMA in Ultra-Dense Networks</h3>
+        <p>
+          My first academic paper on Rate-Splitting Multiple Access, analyzing coverage
+          probability for typical users (TU) and worst-case users (WCU) using stochastic
+          geometry and the Poisson Point Process (PPP). Formatted for the IEICE
+          Transactions template.
+        </p>
+        <span class="status progress">Drafting — Section 2: System Model</span>
+      </div>
+    </div>
+    <div class="research-item">
+      <div class="research-icon">📉</div>
+      <div>
+        <h3>Nakagami Propagation Loss Model in Dense Environments</h3>
+        <p>
+          Computer Networks coursework: NS-3 simulation across three scenarios —
+          varying distance, UE density, and the m-factor — to evaluate the impact
+          of Nakagami fading.
+        </p>
+        <span class="status progress">Simulating</span>
+      </div>
+    </div>
+    <div class="research-item">
+      <div class="research-icon">📊</div>
+      <div>
+        <h3>MIMO-OFDM Simulation: BER vs SNR</h3>
+        <p>
+          Compared bit error rate across SNR for BPSK, QPSK, and QAM modulation schemes
+          using MATLAB, as a deeper dive into the physical layer of wireless systems.
+        </p>
+        <span class="status done">Completed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="section-head">
+    <span class="tag">Projects</span>
+    <h2>Things I've built</h2>
+  </div>
+  <div class="project-grid">
+    <div class="project-card">
+      <span class="emoji">⌚</span>
+      <h3>Smart Fall Detection Wearable</h3>
+      <p>Group IoT project: motion &amp; heart-rate sensing, alerts via MQTT and a Flutter app.</p>
+      <span class="tools">ESP32 · MPU6050 · MAX30102 · Firebase · HiveMQ</span>
+    </div>
+    <div class="project-card">
+      <span class="emoji">🚗</span>
+      <h3>Bluetooth-Controlled Car</h3>
+      <p>Model car controlled via a custom BLE protocol, bare-metal programming, handled with a finite state machine (FSM).</p>
+      <span class="tools">STM32F4 · Bare-metal C · L298N</span>
+      <a class="link" href="https://github.com/Subzerozh/bluetooth-controlled-car" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <span class="emoji">🍡</span>
+      <h3>Mochi Cake Sales Website</h3>
+      <p>A small e-commerce site for a Vietnamese mochi cake brand — a fun side project.</p>
+      <span class="tools">HTML · CSS · JavaScript</span>
+    </div>
+    <div class="project-card">
+      <span class="emoji">🈶</span>
+      <h3>HSK 1 Practice Tool</h3>
+      <p>Sentence-arrangement exercises for HSK 1 in Google Sheets, with automated grading and a progress dashboard.</p>
+      <span class="tools">Google Sheets · App Script</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="section-head">
+    <span class="tag">Skills</span>
+    <h2>My toolkit</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>📡 Wireless &amp; Signal</h3>
+      <ul>
+        <li>5G/6G, SINR, outage probability</li>
+        <li>Stochastic geometry, PPP</li>
+        <li>NS-3 simulation</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>🔩 Embedded / IoT</h3>
+      <ul>
+        <li>STM32, ESP32</li>
+        <li>C bare-metal, FSM design</li>
+        <li>BLE, MQTT, LoRaWAN, NB-IoT</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>💻 Programming</h3>
+      <ul>
+        <li>C/C++, pthreads, DP</li>
+        <li>MATLAB, LaTeX</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-card">
+    <h2>Let's connect 🩵</h2>
+    <p>Always happy to talk about research, projects, or collaboration opportunities.</p>
+    <div class="contact-links">
+      <!-- 👉 Replace the links below with your real info -->
+      <a href="mailto:your-email@example.com">✉️ Email</a>
+      <a href="https://github.com/your-username" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener">📘 Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with 🩵 by Thu Ha · © <span id="year"></span>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
