@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6FC3E8"/>
+      <stop offset="100%" stop-color="#2F86C9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- feet -->
+  <path fill="#C97B62" d="M20 54 C16 51 16 46 21 46 C24 46 25 49 25 49 C25 49 26 46 29 46 C34 46 34 51 30 54 C27 57 23 57 20 54 Z"/>
+  <path fill="#C97B62" d="M34 54 C30 51 30 46 35 46 C38 46 39 49 39 49 C39 49 40 46 43 46 C48 46 48 51 44 54 C41 57 37 57 34 54 Z"/>
+
+  <!-- body (blue) -->
+  <path fill="url(#bodyGrad)" d="M32 6
+    C45 6 55 18 55 32
+    C55 47 46 60 32 60
+    C18 60 9 47 9 32
+    C9 18 19 6 32 6 Z"/>
+
+  <!-- little head tuft -->
+  <path fill="none" stroke="#2F86C9" stroke-width="2" stroke-linecap="round" d="M29 7 L32 11 L35 7"/>
+
+  <!-- white face/belly, single smooth shape -->
+  <path fill="#FFFFFF" d="M14 31
+    C14 22 17 15 21 15
+    C25 15 27 20 28 24
+    Q32 27 36 24
+    C37 20 39 15 43 15
+    C47 15 50 22 50 31
+    C50 41 50 47 45 52
+    C40 57 35 58 32 58
+    C29 58 24 57 19 52
+    C14 47 14 41 14 31 Z"/>
+
+  <!-- beak -->
+  <ellipse cx="32" cy="30" rx="5.5" ry="4.5" fill="#DDA184"/>
+
+  <!-- blush -->
+  <circle cx="17" cy="33" r="3.3" fill="#E8A99A" opacity="0.75"/>
+  <circle cx="47" cy="33" r="3.3" fill="#E8A99A" opacity="0.75"/>
+
+  <!-- eyes (happy closed) -->
+  <path fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" d="M17 24 Q21.5 20 26 24"/>
+  <path fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" d="M38 24 Q42.5 20 47 24"/>
+</svg>
